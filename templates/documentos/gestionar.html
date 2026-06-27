@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Documentos</h2>
+<p><strong>{{ empleado.nombre_completo() }}</strong></p>
+
+<form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+    <label class="form-label">Fotografía</label>
+    <input type="file" class="form-control" name="fotografia" accept=".jpg,.jpeg,.png">
+    {% if documentos.fotografia %}
+        <div class="mt-2">
+            <img src="{{ url_for( 'documentos.descargar', carpeta='fotografias', archivo=documentos.fotografia ) }}" style="max-height:180px;">
+        </div>
+    {% endif %}
+
+</div>
+    <div class="mb-3">
+        <label>Curriculum Vitae</label>
+        <input type="file" name="cv" class="form-control">
+        {% if documentos.cv %}
+        <a target="_blank" href="{{ url_for('documentos.descargar',carpeta='cv',archivo=documentos.cv) }}">Ver CV</a>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label>DPI</label>
+        <input type="file" name="dpi" class="form-control">
+        {% if documentos.dpi_documento %}
+        <a target="_blank" href="{{ url_for('documentos.descargar',carpeta='dpi',archivo=documentos.dpi_documento) }}">Ver DPI</a>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label>RTU</label>
+        <input type="file" name="rtu" class="form-control">
+        {% if documentos.rtu %}
+        <a target="_blank" href="{{ url_for('documentos.descargar',carpeta='rtu',archivo=documentos.rtu) }}">Ver RTU</a>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label>Título Básico</label>
+        <input type="file" name="titulo_basico" class="form-control">
+        {% if documentos.titulo_basico %}
+        <a target="_blank" href="{{ url_for('documentos.descargar',carpeta='titulo_basico',archivo=documentos.titulo_basico) }}">Ver Título Básico</a>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label>Título Diversificado</label>
+        <input type="file" name="titulo_diversificado" class="form-control">
+        {% if documentos.titulo_diversificado %}
+        <a target="_blank" href="{{ url_for('documentos.descargar',carpeta='titulo_diversificado',archivo=documentos.titulo_diversificado) }}">Ver Título Diversificado</a>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label>Título Universitario</label>
+        <input type="file" name="titulo_universitario" class="form-control">
+        {% if documentos.titulo_universitario %}
+        <a target="_blank" href="{{ url_for('documentos.descargar',carpeta='titulo_universitario',archivo=documentos.titulo_universitario) }}">Ver Título Universitario</a>
+        {% endif %}
+    </div>
+    <button class="btn btn-success">
+        Guardar
+    </button>
+</form>
+
+{% endblock %}

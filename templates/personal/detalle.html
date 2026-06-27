@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Expediente del Colaborador</h2>
+    <div>
+        <a href="{{ url_for('personal.editar', id=empleado.id) }}" class="btn btn-warning">Editar</a>
+        <a href="{{ url_for('personal.listado') }}" class="btn btn-secondary">Regresar</a>
+        <a href="{{ url_for('documentos.gestionar', personal_id=empleado.id) }}" class="btn btn-primary">Documentos</a>
+        <a href="{{ url_for('llamadas.crear',personal_id=empleado.id) }}" class="btn btn-danger">Nueva Llamada de
+            Atención</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>Información Personal</strong>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="col-md-6 mb-3">
+                    <strong>Nombres:</strong><br>
+                    {{ empleado.nombres }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Apellidos:</strong><br>
+                    {{ empleado.apellidos }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <strong>Fecha de Nacimiento:</strong><br>
+                    {{ empleado.fecha_nacimiento.strftime('%d/%m/%Y') }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <strong>Sexo:</strong><br>
+                    {{ empleado.sexo }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <strong>DPI:</strong><br>
+                    {{ empleado.dpi }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Profesión:</strong><br>
+                    {{ empleado.profesion or '-' }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Nacionalidad:</strong><br>
+                    {{ empleado.nacionalidad }}
+                </div>
+                <div class="col-md-12 mb-3">
+                    <strong>Dirección:</strong><br>
+                    {{ empleado.direccion }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <strong>Religión:</strong><br>
+                    {{ empleado.religion or '-' }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <strong>Etnia:</strong><br>
+                    {{ empleado.etnia or '-' }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <strong>Capacidad Especial:</strong><br>
+                    {{ empleado.capacidad_especial or '-' }}
+                </div>
+            </div>
+            <div class="col-lg-3 text-center">
+                {% if documentos and documentos.fotografia %}
+                <img src="{{ url_for('documentos.descargar', carpeta='fotografias', archivo=documentos.fotografia)}}"
+                    class="img-fluid rounded border shadow-sm" style="max-height:280px;">
+                {% else %}
+                <div class="border rounded p-5 text-muted">
+                    Sin fotografía
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>Información de Contacto</strong>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <strong>Correo:</strong><br>
+                {{ empleado.correo }}
+            </div>
+            <div class="col-md-4 mb-3">
+                <strong>Teléfono:</strong><br>
+                {{ empleado.telefono }}
+            </div>
+            <div class="col-md-4 mb-3">
+                <strong>Celular:</strong><br>
+                {{ empleado.celular or '-' }}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>Contacto de Emergencia</strong>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <strong>Nombre:</strong><br>
+                {{ empleado.emergencia_nombre or '-' }}
+            </div>
+            <div class="col-md-4 mb-3">
+                <strong>Teléfono:</strong><br>
+                {{ empleado.emergencia_telefono or '-' }}
+            </div>
+            <div class="col-md-4 mb-3">
+                <strong>Parentesco:</strong><br>
+                {{ empleado.emergencia_parentesco or '-' }}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <strong>Información del Registro</strong>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <strong>ID:</strong><br>
+                {{ empleado.id }}
+            </div>
+            <div class="col-md-4 mb-3">
+                <strong>Fecha de Creación:</strong><br>
+                {% if empleado.fecha_creacion %}
+                {{ empleado.fecha_creacion.strftime('%d/%m/%Y %H:%M') }}
+                {% else %}
+                -
+                {% endif %}
+            </div>
+            <div class="col-md-4 mb-3">
+                <strong>Fecha de Contratación:</strong><br>
+                {% if empleado.fecha_contratacion %}
+                {{ empleado.fecha_contratacion.strftime('%d/%m/%Y') }}
+                {% else %}
+                -
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mt-4">
+    <div class="card-header">
+        <strong>Documentos</strong>
+    </div>
+    {% if documentos and documentos.fecha_actualizacion %}
+    <small class="text-muted">
+        Última actualización:
+        {{ documentos.fecha_actualizacion.strftime('%d/%m/%Y %H:%M') }}
+    </small>
+    {% endif %}
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Documento</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Fotografia</td>
+                    <td>
+                        {% if documentos and documentos.fotografia %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='fotografias',archivo=documentos.fotografia) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Curriculum Vitae</td>
+                    <td>
+                        {% if documentos and documentos.cv %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='cv',archivo=documentos.cv) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>DPI</td>
+                    <td>
+                        {% if documentos and documentos.dpi_documento %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='dpi',archivo=documentos.dpi_documento) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>RTU</td>
+                    <td>
+                        {% if documentos and documentos.rtu %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='rtu',archivo=documentos.rtu) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Título Básico</td>
+                    <td>
+                        {% if documentos and documentos.titulo_basico %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='titulo_basico',archivo=documentos.titulo_basico) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Título Diversificado</td>
+                    <td>
+                        {% if documentos and documentos.titulo_diversificado %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='titulo_diversificado',archivo=documentos.titulo_diversificado) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Título Universitario</td>
+                    <td>
+                        {% if documentos and documentos.titulo_universitario %}
+                        <span class="badge bg-success"><a target="_blank"
+                                href="{{ url_for('documentos.descargar',carpeta='titulo_universitario',archivo=documentos.titulo_universitario) }}"
+                                style="color: white;">Cargado - Ver</a></span>
+                        {% else %}
+                        <span class="badge bg-danger">No cargado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card mt-4">
+    <div class="card-header">
+        <strong>Historial de Llamadas de Atención</strong>
+    </div>
+    <div class="card-body">
+        {% if empleado.llamadas_atencion %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Motivo</th>
+                    <th>Documento</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for llamada in empleado.llamadas_atencion %}
+                <tr>
+                    <td>
+                        {{ llamada.fecha.strftime('%d/%m/%Y') }}
+                    </td>
+                    <td>
+                        {{ llamada.hora.strftime('%H:%M') }}
+                    </td>
+                    <td>
+                        {{ llamada.motivo }}
+                    </td>
+                    <td>
+                        {% if llamada.documento %}
+                        <a target="_blank" href="{{ url_for('llamadas.documento',archivo=llamada.documento) }}">📄
+                            Ver</a>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a onclick="return confirm('¿Eliminar llamada?')"
+                            href="{{ url_for('llamadas.eliminar',id=llamada.id) }}" class="btn btn-sm btn-danger">
+                            Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No existen llamadas registradas.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

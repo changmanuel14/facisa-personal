@@ -1,0 +1,75 @@
+# ============================================
+# Python
+# ============================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ============================================
+# Entorno virtual
+# ============================================
+
+venv/
+.env
+.env.*
+
+# ============================================
+# Flask
+# ============================================
+
+instance/
+
+# ============================================
+# IDE
+# ============================================
+
+.vscode/
+.idea/
+
+# ============================================
+# Sistema Operativo
+# ============================================
+
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Logs
+# ============================================
+
+*.log
+
+# ============================================
+# Uploads
+# (Se conserva la estructura de carpetas)
+# ============================================
+
+static/uploads/**
+
+!static/uploads/
+!static/uploads/.gitkeep
+
+!static/uploads/cv/
+!static/uploads/cv/.gitkeep
+
+!static/uploads/dpi/
+!static/uploads/dpi/.gitkeep
+
+!static/uploads/rtu/
+!static/uploads/rtu/.gitkeep
+
+!static/uploads/titulo_basico/
+!static/uploads/titulo_basico/.gitkeep
+
+!static/uploads/titulo_diversificado/
+!static/uploads/titulo_diversificado/.gitkeep
+
+!static/uploads/titulo_universitario/
+!static/uploads/titulo_universitario/.gitkeep
+
+!static/uploads/fotografias/
+!static/uploads/fotografias/.gitkeep
+
+!static/uploads/llamadas/
+!static/uploads/llamadas/.gitkeep

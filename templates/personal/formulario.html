@@ -1,0 +1,143 @@
+<div class="row">
+
+    <!-- Nombres -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Nombres *</label>
+        <input type="text" class="form-control" name="nombres" required
+            value="{{ empleado.nombres if empleado else '' }}">
+    </div>
+
+    <!-- Apellidos -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Apellidos *</label>
+        <input type="text" class="form-control" name="apellidos" required
+            value="{{ empleado.apellidos if empleado else '' }}">
+    </div>
+
+    <!-- Fecha Nacimiento -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Fecha de Nacimiento *</label>
+        <input type="date" class="form-control" name="fecha_nacimiento" required
+            value="{{ empleado.fecha_nacimiento.strftime('%Y-%m-%d') if empleado and empleado.fecha_nacimiento else '' }}">
+    </div>
+
+    <!-- Profesión -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Profesión</label>
+        <input type="text" class="form-control" name="profesion" value="{{ empleado.profesion if empleado else '' }}">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Fecha de Contratación</label>
+        <input type="date" class="form-control" name="fecha_contratacion"
+            value="{{ empleado.fecha_contratacion.strftime('%Y-%m-%d') if empleado and empleado.fecha_contratacion else '' }}">
+    </div>
+
+    <!-- Sexo -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Sexo *</label>
+        <select class="form-select" name="sexo" required>
+
+            <option value="">Seleccione...</option>
+
+            <option value="Masculino" {% if empleado and empleado.sexo=='Masculino' %}selected{% endif %}>
+                Masculino
+            </option>
+
+            <option value="Femenino" {% if empleado and empleado.sexo=='Femenino' %}selected{% endif %}>
+                Femenino
+            </option>
+
+        </select>
+    </div>
+
+    <!-- DPI -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label">DPI *</label>
+        <input type="text" class="form-control" name="dpi" required maxlength="20"
+            value="{{ empleado.dpi if empleado else '' }}">
+    </div>
+
+    <!-- Nacionalidad -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Nacionalidad *</label>
+        <input type="text" class="form-control" name="nacionalidad" required
+            value="{{ empleado.nacionalidad if empleado else 'Guatemalteca' }}">
+    </div>
+
+    <!-- Dirección -->
+    <div class="col-md-12 mb-3">
+        <label class="form-label">Dirección *</label>
+        <textarea class="form-control" rows="3" name="direccion"
+            required>{{ empleado.direccion if empleado else '' }}</textarea>
+    </div>
+
+    <!-- Religión -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Religión</label>
+        <input type="text" class="form-control" name="religion" value="{{ empleado.religion if empleado else '' }}">
+    </div>
+
+    <!-- Etnia -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Etnia</label>
+        <input type="text" class="form-control" name="etnia" value="{{ empleado.etnia if empleado else '' }}">
+    </div>
+
+    <!-- Capacidad Especial -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Capacidad Especial</label>
+        <input type="text" class="form-control" name="capacidad_especial"
+            value="{{ empleado.capacidad_especial if empleado else '' }}">
+    </div>
+
+    <!-- Correo -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Correo *</label>
+        <input type="email" class="form-control" name="correo" required
+            value="{{ empleado.correo if empleado else '' }}">
+    </div>
+
+    <!-- Teléfono -->
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Teléfono *</label>
+        <input type="text" class="form-control" name="telefono" required
+            value="{{ empleado.telefono if empleado else '' }}">
+    </div>
+
+    <!-- Celular -->
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Celular</label>
+        <input type="text" class="form-control" name="celular" value="{{ empleado.celular if empleado else '' }}">
+    </div>
+
+</div>
+
+<hr>
+
+<h5>Contacto de Emergencia</h5>
+
+<div class="row">
+
+    <!-- Nombre -->
+    <div class="col-md-5 mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" name="emergencia_nombre"
+            value="{{ empleado.emergencia_nombre if empleado else '' }}">
+    </div>
+
+    <!-- Telefono -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" name="emergencia_telefono"
+            value="{{ empleado.emergencia_telefono if empleado else '' }}">
+    </div>
+
+    <!-- Parentesco -->
+    <div class="col-md-3 mb-3">
+        <label class="form-label">Parentesco</label>
+        <input type="text" class="form-control" name="emergencia_parentesco"
+            value="{{ empleado.emergencia_parentesco if empleado else '' }}">
+    </div>
+
+</div>

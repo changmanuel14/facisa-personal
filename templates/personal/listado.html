@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Personal</h2>
+<a class="btn btn-primary mb-3" href="/personal/crear">Nuevo Colaborador</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>DPI</th>
+            <th>Correo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in personal %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre_completo() }}</td>
+            <td>{{ p.dpi }}</td>
+            <td>{{ p.correo }}</td>
+            <td>
+                <a class="btn btn-info btn-sm" href="/personal/detalle/{{ p.id }}">
+                    Ver
+                </a>
+                <a class="btn btn-warning btn-sm" href="/personal/editar/{{ p.id }}">
+                    Editar
+                </a>
+                <a class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar?')"
+                    href="/personal/eliminar/{{ p.id }}">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

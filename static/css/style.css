@@ -1,0 +1,31 @@
+body{
+    margin:0;
+}
+
+.sidebar{
+    width:220px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    background:#0f172a;
+
+    padding:20px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin-bottom:10px;
+}
+
+.sidebar h4{
+    color:white;
+}
+
+.content{
+    margin-left:240px;
+    padding:20px;
+}
