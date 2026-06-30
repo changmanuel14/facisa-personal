@@ -6,6 +6,7 @@
 <table class="table table-striped">
     <thead>
         <tr>
+            <th>No.</th>
             <th>ID</th>
             <th>Nombre</th>
             <th>DPI</th>
@@ -16,6 +17,7 @@
     <tbody>
         {% for p in personal %}
         <tr>
+            <td>{{ loop.index }}</td>
             <td>{{ p.id }}</td>
             <td>{{ p.nombre_completo() }}</td>
             <td>{{ p.dpi }}</td>
