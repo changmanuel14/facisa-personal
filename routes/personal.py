@@ -12,7 +12,7 @@ personal_bp = Blueprint(
 @personal_bp.route("/")
 def listado():
     personal = Personal.query.order_by(
-        Personal.apellidos
+        Personal.nombres
     ).all()
 
     return render_template(
